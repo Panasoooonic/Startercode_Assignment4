@@ -19,3 +19,5 @@ def main():
     print(f"Seats remaining: {movie.available_seats}")
 
 
+if __name__ == "__main__":
+    main()

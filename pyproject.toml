@@ -12,5 +12,5 @@ requires-python = ">=3.9"
 movie-booking = "movie_booking.main:main"
 
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
 include = ["movie_booking*"]
