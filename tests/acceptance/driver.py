@@ -17,8 +17,10 @@ class BookingDriver:
 
     def when_customer_books(self, qty):
         try:
-            self.system.book_ticket(self.customer, self.movie, qty) 
-            self.result = "success"
+            outcome = self.system.book_tickets(self.customer, self.movie, qty)
+            self.result = "success" if outcome else "failure: rejected"
+        except (AttributeError, TypeError):
+            raise
         except Exception as e:
             self.result = f"failure: {e}"
 
