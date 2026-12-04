@@ -18,9 +18,9 @@ class BookingDriver:
     def when_customer_books(self, qty):
         seats_before = self.movie.available_seats   # use your real seats attribute
         try:
-            outcome = self.system.YOUR_METHOD(self.customer, self.movie, qty)  # keep your working call
+            outcome = self.system.book_ticket(self.customer, self.movie, qty)  # keep your working call
         except (AttributeError, TypeError):
-            raise   # a bug in the test setup, not a business rule rejection
+            raise  
         except Exception as e:
             self.result = f"failure: {e}"
             return
