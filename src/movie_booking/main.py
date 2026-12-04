@@ -11,7 +11,7 @@ def main():
     print(f"Movie: {movie.title}, seats available: {movie.available_seats}")
 
     try:
-        system.book_tickets(customer, movie, 2)  
+        system.book_ticket(customer, movie, 2)  
         print("Booking successful!")
     except Exception as e:
         print(f"Booking failed: {e}")
