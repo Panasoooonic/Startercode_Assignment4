@@ -17,7 +17,7 @@ class BookingDriver:
 
     def when_customer_books(self, qty):
         try:
-            self.system.book_tickets(self.customer, self.movie, qty)  # adjust call
+            self.system.book_ticket(self.customer, self.movie, qty) 
             self.result = "success"
         except Exception as e:
             self.result = f"failure: {e}"
@@ -29,4 +29,4 @@ class BookingDriver:
         return self.result.startswith("failure")
 
     def seats_remaining(self):
-        return self.movie.available_seats  # adjust attribute
+        return self.movie.available_seats
