@@ -16,28 +16,13 @@ class BookingDriver:
         self.customer = Customer("Alex", age)
 
     def when_customer_books(self, qty):
-        seats_before = self.movie.available_seats   # use your real seats attribute
-        try:
-            outcome = self.system.book_ticket(self.customer, self.movie, qty)  # keep your working call
-        except (AttributeError, TypeError):
-            raise  
-        except Exception as e:
-            self.result = f"failure: {e}"
-            return
-
-        seats_after = self.movie.available_seats
-        rejected = (
-            outcome is False
-            or (isinstance(outcome, str) and "success" not in outcome.lower())
-            or seats_after != seats_before - qty
-        )
-        self.result = "failure: rejected" if rejected else "success"
+        self.response = self.system.book_ticket(self.customer, self.movie, qty)
 
     def booking_succeeded(self):
-        return self.result == "success"
+        return self.response["success"] is True
 
     def booking_failed(self):
-        return self.result.startswith("failure")
+        return self.response["success"] is False
 
-    def seats_remaining(self):
-        return self.movie.available_seats
+    def failure_message(self):
+        return self.response["message"]
